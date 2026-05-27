@@ -3,4 +3,4 @@
 ・実行ファイル名：s3_uploader.exe
 ・設定ファイル：config.yaml
 ・通信先：AWS S3 / HTTPS 443
-実行後、アップロード済みCSVファイルはcsvフォルダからprocessed-csvフォルダへ移動されます。
+実行後の動作はconfig.yamlの `csv.delete_after_upload` で切り替えできます。`false` の場合はアップロード済みCSVファイルをcsvフォルダからprocessed-csvフォルダへ移動し、`true` の場合は移動せず削除します。
