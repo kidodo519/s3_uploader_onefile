@@ -7,3 +7,5 @@ s3_info:
 csv:
   input_directory: csv
   output_directory: prosecced-csv
+
+  delete_after_upload: false

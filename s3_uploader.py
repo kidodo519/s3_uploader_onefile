@@ -51,13 +51,20 @@ def main(path, bucket, file_name, output_dir, config):
     if upload_to_s3(path, bucket, file_name, config):
         print("Upload succeeded.")
 
-        os.makedirs(output_dir, exist_ok=True)
-        destination_path = os.path.join(output_dir, os.path.basename(path))
+        delete_after_upload = config["csv"].get("delete_after_upload", False)
 
-        if os.path.exists(destination_path):
-            os.remove(destination_path)
+        if delete_after_upload:
+            os.remove(path)
+            print(f"Deleted uploaded file: {os.path.basename(path)}")
+        else:
+            os.makedirs(output_dir, exist_ok=True)
+            destination_path = os.path.join(output_dir, os.path.basename(path))
 
-        shutil.move(path, destination_path)
+            if os.path.exists(destination_path):
+                os.remove(destination_path)
+
+            shutil.move(path, destination_path)
+            print(f"Moved uploaded file to: {destination_path}")
 
     else:
         print("Upload failed.")
