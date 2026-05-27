@@ -1,0 +1,9 @@
+s3_info:
+  bucket_name: onsen-jasper-importer-prod-data-xxxxx
+  access_key_id: 'xxxxxx'
+  secret_access_key: 'xxxxxxx'
+  file_name: 'pms-reservations/施設名_'
+
+csv:
+  input_directory: csv
+  output_directory: prosecced-csv
